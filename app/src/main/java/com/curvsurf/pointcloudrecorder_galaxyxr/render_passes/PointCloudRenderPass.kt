@@ -81,7 +81,7 @@ class PointCloudRenderPass {
             GLES32.glBindBuffer(GLES32.GL_ARRAY_BUFFER, vertexBuffer)
             val dirtyEnd = dirtyBegin + dirtyCount
             if (dirtyEnd > 100_000) {
-                uploadSubData(pointBuffer, dirtyBegin, 100_000 - dirtyCount)
+                uploadSubData(pointBuffer, dirtyBegin, 100_000 - dirtyBegin)
                 uploadSubData(pointBuffer, 0, dirtyEnd - 100_000)
             } else {
                 uploadSubData(pointBuffer, dirtyBegin, dirtyCount)
