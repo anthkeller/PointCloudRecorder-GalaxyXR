@@ -36,7 +36,7 @@ suspend fun exportPointCloud(context: Context,
                     val confidence = pointBuffer.get(baseIndex + 3)
 
                     if (confidence >= confidenceThreshold) {
-                        writer.write("$x $y $z\n")
+                        writer.write("$x $y $z")
                         writer.newLine()
                     }
                     progress((i + 1).toFloat() / pointCount.toFloat())
@@ -62,9 +62,9 @@ suspend fun exportPointCloud(context: Context,
             var i = 0
             BufferedWriter(FileWriter(file)).use { writer ->
                 for (point in pointList) {
-                    writer.write("${point.x} ${point.y} ${point.z}\n")
+                    writer.write("${point.x} ${point.y} ${point.z}")
                     writer.newLine()
-                    progress((i++).toFloat() / pointList.size.toFloat())
+                    progress((++i).toFloat() / pointList.size.toFloat())
                 }
             }
 
